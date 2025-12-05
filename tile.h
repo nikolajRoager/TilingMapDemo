@@ -4,6 +4,7 @@
 
 #ifndef TILINGSKETCH_TILE_H
 #define TILINGSKETCH_TILE_H
+#include <string>
 #include <SDL2/SDL_render.h>
 
 
@@ -15,7 +16,7 @@ public:
     ///Update whether this is ready (and ready it if necessary)
     void update(int screenMinX, int screenMaxX, int screenMinY, int screenMaxY,double scale,SDL_Renderer* renderer);
     void draw(int screenMinX, int screenMinY,double scale,SDL_Renderer* renderer) const;
-    tile(int x, int y, int width, int height, double _minScale, double _maxScale);
+    tile(std::string fileName,int x, int y, int width, int height, double _minScale, double _maxScale);
     ~tile();
 
     tile(tile&& other) noexcept ;

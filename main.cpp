@@ -104,22 +104,25 @@ int main() {
 
 
     std::cout<<"Loading"<<std::endl;
+    int zoomLvl=0;
     //Set up functions for asynchronously loading pngs
-    for (int n = 1; n <= gridWidth; n*=2)
+    for (int n = 1; n <= gridWidth; n*=2) {
         for (int x = 0; x < gridWidth/n; x++)
             for (int y = 0; y < gridWidth/n; y++)
                 futures.push_back( std::async(std::launch::async, [=, &loadedTiles] {
                     try {
-                        tile t =tile(tileSize*x*n, tileSize*y*n, tileSize*n, tileSize*n,1.0/(2*n) ,1.0/n );
+                        std::string fileName = "tile_"+std::to_string(zoomLvl)+"_"+std::to_string(y)+"_"+std::to_string(x)+".png";
+                        tile t =tile(fileName,tileSize*x*n, tileSize*y*n, tileSize*n, tileSize*n,1.0/(2*n) ,1.0/n );
                         ++loadedTiles;
                         return t;
                     }
-                    //Ignore the IDE saying this never happens, IT DOES
                     catch( std::exception& e ) {
                         ++loadedTiles;//Not really true, but needed so the loading bar finishes
                         throw;
                     }
                 }));
+        zoomLvl++;
+    }
 
     //Display a loading bar
     int totalTiles = futures.size();

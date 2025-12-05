@@ -11,11 +11,11 @@
 
 namespace fs = std::filesystem;
 
-tile::tile(int x, int y, int _width, int _height, double _minScale, double _maxScale) {
+tile::tile(std::string fileName,int x, int y, int _width, int _height, double _minScale, double _maxScale) {
     tileX=x, tileY=y;
     width=_width, height=_height;
 
-    fs::path path = fs::path("assets")/"demo.png";
+    fs::path path = fs::path("assets")/"tiles"/fileName;
     surface = IMG_Load(path.string().c_str());
     if (surface == nullptr) {
         throw std::runtime_error("Unable to load image: " + std::string(SDL_GetError()));
@@ -96,7 +96,7 @@ tile &tile::operator=(tile &&other) noexcept {
 void tile::draw(int screenMinX, int screenMinY, double scale, SDL_Renderer *renderer) const {
 
     if (tileTexture!=nullptr) {
-        SDL_Rect renderQuad = { static_cast<int>(tileX*scale-screenMinX), static_cast<int>(tileY*scale-screenMinY), static_cast<int>(width*scale), static_cast<int>(height*scale)};
+        SDL_Rect renderQuad = { static_cast<int>(tileX*scale-screenMinX)-1, static_cast<int>(tileY*scale-screenMinY)-1, static_cast<int>(width*scale)+1, static_cast<int>(height*scale)+1};
         SDL_Rect sourceRect = {0, 0, width, height};
 
         SDL_Point centerPoint = {0, 0};
